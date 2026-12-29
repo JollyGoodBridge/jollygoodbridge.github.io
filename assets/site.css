@@ -83,3 +83,15 @@ img{max-width:100%; height:auto}
   table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Download Centre section (homepage + posts index, 29 Dec 2026):
+   advertised like the posts — section heading plus heading-and-description
+   cards, never a bare link or lesser callout. */
+.section-heading{margin:36px 0 4px; font-size:1.55em}
+.section-intro{margin:.2em 0 4px; color:var(--muted)}
+.download-section .download-card{border-left:6px solid var(--green)}
+.download-card .download-cta{font-weight:bold}
+.download-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.download-grid .card{margin:0; padding:20px 22px}
+.download-card .related{font-size:.95em; margin-bottom:0}
+@media (max-width:760px){.download-grid{grid-template-columns:1fr}}
