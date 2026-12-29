@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy &amp; Analytics | Jolly Good Bridge</title>
+  <meta name="description" content="How Jolly Good Bridge uses Google Analytics, what download counting does, and how to opt out.">
+  <link rel="canonical" href="https://jollygoodbridge.github.io/privacy.html">
+  <meta property="og:title" content="Privacy &amp; Analytics | Jolly Good Bridge">
+  <meta property="og:description" content="How Jolly Good Bridge uses Google Analytics, what download counting does, and how to opt out.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jollygoodbridge.github.io/privacy.html">
+  <script src="/assets/site-mechanics.js" defer></script>
+  <style>
+    body { font-family: Georgia, serif; line-height: 1.6; max-width: 760px; margin: 0 auto; padding: 24px 20px; color: #222; background: #f8f9fa; }
+    h1 { color: #2c5530; }
+    button { font: inherit; padding: 8px 14px; border: 1px solid #2c5530; border-radius: 6px; background: #fff; color: #2c5530; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy &amp; analytics</h1>
+    <p>Jolly Good Bridge is a small hobby blog. It does not sell anything, run advertising, or ask you to create an account.</p>
+    <h2>Google Analytics</h2>
+    <p>Pages on this site load Google Analytics 4 so I can see, in aggregate, which posts are read and whether the site is working. Analytics is configured without advertising signals or ad personalisation. Google may set cookies in your browser as part of providing this service; see <a href="https://policies.google.com/privacy">Google's privacy policy</a> for how Google handles that data.</p>
+    <h2>Counting downloads</h2>
+    <p>When you click a link to a downloadable bridge hand file (a <code>.pbn</code> or <code>.lin</code> file), the site sends Google Analytics a &ldquo;file download&rdquo; event recording the file name and the page you downloaded it from. That tells me which practice hands readers actually use. It records the click on this site only &mdash; it cannot see whether you import the file into bridge software or share it onwards.</p>
+    <h2>Comments and email</h2>
+    <p>Some standalone story pages use utterances, a comment widget backed by GitHub; commenting there requires a GitHub account and is subject to GitHub's privacy policy. If you email me, I will use your address only to reply.</p>
+    <h2>Opting out of analytics</h2>
+    <p>You can switch analytics off for this browser on this site:</p>
+    <p><button type="button" id="opt-out-toggle">Loading&hellip;</button></p>
+    <p id="opt-out-status" aria-live="polite"></p>
+    <p>The choice is stored in your browser (local storage) and applies to this site on this device. Clearing your browser storage will reset it. You can also block analytics with your browser settings or an ad/tracker blocker.</p>
+    <p>Questions: <a href="mailto:jollygoodbridge@gmail.com?subject=Privacy%20%26%20analytics">jollygoodbridge@gmail.com</a></p>
+    <p><a href="/">&larr; Back to Jolly Good Bridge</a></p>
+  </main>
+  <script>
+    (function () {
+      var button = document.getElementById("opt-out-toggle");
+      var status = document.getElementById("opt-out-status");
+      function render() {
+        var out = window.jgbAnalyticsOptedOut && window.jgbAnalyticsOptedOut();
+        button.textContent = out ? "Turn analytics back on" : "Turn analytics off";
+        status.textContent = out
+          ? "Analytics is currently OFF for this browser on this site."
+          : "Analytics is currently ON for this browser on this site.";
+      }
+      button.addEventListener("click", function () {
+        var out = window.jgbAnalyticsOptedOut && window.jgbAnalyticsOptedOut();
+        if (window.jgbSetAnalyticsOptOut) { window.jgbSetAnalyticsOptOut(!out); }
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
